@@ -11,9 +11,9 @@ This section presents a brief record of relevant changes made to each version th
 
 - **Faster optimizer** -- When the optimizer tries several values of a parameter, the circuits for all of them now go to the simulator or quantum computer in one submission, instead of one submission per value. The optimizer code is also simpler. In our tests, an 8-qubit, one-layer Qiskit training went from 56 s to 51 s, with the same test accuracy.
 
-- **Bug fix: CUDA-Q on several GPUs with more than two classes** -- The command-line workflow run on several GPUs with MPI (`RC_CIRCUIT_API=cudaq` and `RC_PARALLEL=1`) stopped with a `KeyError` on every process except the first when the model had more than one prediction qubit. Fixed; such models now train on 16 GPUs.
+- **Bug fix: CUDA-Q on several GPUs with more than two classes** -- The command-line workflow run on several GPUs with MPI (`RC_PARALLEL=1`) stopped with a `KeyError` on every process except the first when the model had more than one prediction qubit. Fixed; such models now train on 16 GPUs.
 
-- **CUDA-Q with one setting** -- The command-line workflows (`run_qml_workflow.py`, for classification and regression) take `-a cudaq` or `-a qiskit`, like the server's start script. CUDA-Q no longer needs `RC_EXECUTOR=qedclib` as well.
+- **CUDA-Q with one setting** -- The command-line workflows (`run_qml_workflow.py`, for classification and regression) take `-a cudaq` or `-a qiskit`, like the server's start script. With `-a cudaq`, neither `RC_CIRCUIT_API` nor `RC_EXECUTOR` needs to be set in the environment.
 
 - **The same training code everywhere** -- Training, evaluation, predictions and explainable AI now run the same code whether they are started from the web app, the SDK, local mode or the command-line workflows, so results agree between them. Results are the same as in 2.0.
 
