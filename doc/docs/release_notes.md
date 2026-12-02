@@ -3,6 +3,26 @@
 **Red Cedar** is continually evolving, with issues fixed and enhancements made to add features.
 This section presents a brief record of relevant changes made to each version that has been released. Latest version is at the top.
 
+## Version 2.1 Release Notes
+
+### Release 2.1 - 2 December 2026
+
+- **Run the web app's jobs on your own GPU machines** -- A Red Cedar server on a GPU laptop, a workstation or an HPC node can now run the web app's jobs. The server opens the connection to the web app itself, so the machine needs no open port. It signs in with the SDK key of a super user. In the web app, a super user picks the active server under Admin > Servers, and every job then runs there; if that server disconnects, jobs go back to the web app's own server. Each server keeps its own uploaded files and trained models, so after switching servers, upload your file again. In our tests, a 9-qubit, one-layer training took 19.7 s with CUDA-Q on a laptop GPU, and 41 s with Qiskit on the same laptop.
+
+- **Faster optimizer** -- When the optimizer tries several values of a parameter, the circuits for all of them now go to the simulator or quantum computer in one submission, instead of one submission per value. The optimizer code is also simpler. In our tests, an 8-qubit, one-layer Qiskit training went from 56 s to 51 s, with the same test accuracy.
+
+- **Bug fix: CUDA-Q on several GPUs with more than two classes** -- The command-line workflow run on several GPUs with MPI (`RC_PARALLEL=1`) stopped with a `KeyError` on every process except the first when the model had more than one prediction qubit. Fixed; such models now train on 16 GPUs.
+
+- **CUDA-Q with one setting** -- The command-line workflows (`run_qml_workflow.py`, for classification and regression) take `-a cudaq` or `-a qiskit`, like the server's start script. CUDA-Q no longer needs `RC_EXECUTOR=qedclib` as well.
+
+- **The same training code everywhere** -- Training, evaluation, predictions and explainable AI now run the same code whether they are started from the web app, the SDK, local mode or the command-line workflows, so results agree between them. Results are the same as in 2.0.
+
+- **Missing values are named** -- A training file with empty cells used to give only "Missing values are not supported." The message now lists each column with empty cells and how many, and the number of rows affected. It appears when the file is checked after upload and when training starts.
+
+- **Web app: classes with no test rows** -- The per-class results showed 0.0% for a class that had no rows in the test set. They now show a dash.
+
+- **SDK 2.1.0** -- The SDK itself has no changes in this release; its version follows the server's. It works with 2.0 and 2.1 servers.
+
 ## Version 2.0 Release Notes
 
 ### Release 2.0 - 14 November 2026
