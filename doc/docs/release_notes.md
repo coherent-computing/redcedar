@@ -7,11 +7,11 @@ This section presents a brief record of relevant changes made to each version th
 
 ### Release 2.1 - 2 December 2026
 
-- **Run the web app's jobs on your own GPU machines** -- A Red Cedar server on a GPU laptop, a workstation or an HPC node can now run the web app's jobs. The server opens the connection to the web app itself, so the machine needs no open port. It signs in with the SDK key of a super user. In the web app, a super user picks the active server under Admin > Servers, and every job then runs there; if that server disconnects, jobs go back to the web app's own server. Each server keeps its own uploaded files and trained models, so after switching servers, upload your file again. In our tests, a 9-qubit, one-layer training took 19.7 s with CUDA-Q on a laptop GPU, and 41 s with Qiskit on the same laptop.
+- **Remote compute servers** -- A Red Cedar server can now run as a worker that connects out to the central server users work with and announces itself there. Because the worker opens the connection, it needs no open port and can provide compute from behind a firewall, such as a GPU workstation or an HPC node. A super user selects the active worker under Admin > Servers; jobs then run on it, and return to the central server if it disconnects. Workers sign in with a super user's SDK key and keep their own uploads and trained models. The feature is visible to super users only.
 
 - **Faster optimizer** -- When the optimizer tries several values of a parameter, the circuits for all of them now go to the simulator or quantum computer in one submission, instead of one submission per value. The optimizer code is also simpler. In our tests, an 8-qubit, one-layer Qiskit training went from 56 s to 51 s, with the same test accuracy.
 
-- **Bug fix: CUDA-Q on several GPUs with more than two classes** -- The command-line workflow run on several GPUs with MPI (`RC_PARALLEL=1`) stopped with a `KeyError` on every process except the first when the model had more than one prediction qubit. Fixed; such models now train on 16 GPUs.
+- **Bug fix: CUDA-Q on several GPUs with more than two classes** -- The command-line workflow run on several GPUs with MPI (`RC_CIRCUIT_API=cudaq` and `RC_PARALLEL=1`) stopped with a `KeyError` on every process except the first when the model had more than one prediction qubit. Fixed; such models now train on 16 GPUs.
 
 - **CUDA-Q with one setting** -- The command-line workflows (`run_qml_workflow.py`, for classification and regression) take `-a cudaq` or `-a qiskit`, like the server's start script. CUDA-Q no longer needs `RC_EXECUTOR=qedclib` as well.
 
