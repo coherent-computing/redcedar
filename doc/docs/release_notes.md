@@ -21,6 +21,8 @@ This section presents a brief record of relevant changes made to each version th
 
 - **Web app: classes with no test rows** -- The per-class results showed 0.0% for a class that had no rows in the test set. They now show a dash.
 
+- **Repetitions setting** -- `num_repetitions` sets how many times the optimizer goes through the nodes of each layer (default 1). With 2, every node is optimized a second time, starting from the first pass's values; training takes about twice as long. Set it on the web app's Training Settings page, beside Nodes to Optimize per Layer, or with `settings={"num_repetitions": 2}` in the SDK (`--set num_repetitions=2` on the command line).
+
 - **Web app: unlabeled datasets and an overview diagram** -- The files a trained model classifies or predicts are now called unlabeled datasets (they were sample datasets), in the menu and on the pages. The Overview page has a diagram of how a training dataset becomes a model, and how the model turns an unlabeled dataset into predictions.
 
 - **SDK 2.1.0** -- The SDK itself has no changes in this release; its version follows the server's. It works with 2.0 and 2.1 servers.

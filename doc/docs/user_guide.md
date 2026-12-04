@@ -691,6 +691,7 @@ The split into training and test rows is set with the `train_size`, `test_size` 
 |-----|---------|-------------|
 | `num_iterations` | all nodes | Optimizer iterations per layer |
 | `all_nodes` | `False` | Optimize all nodes (ignores `num_iterations`) |
+| `num_repetitions` | `1` | Passes over the nodes in each layer; 2 optimizes every node twice and takes about twice as long (needs a 2.1 server) |
 | `batch_size` | `None` | Training rows per batch (`None`: all training rows) |
 | `seed` | `None` | Seed for the initial parameters, so runs can be repeated (`None`: random start) |
 
