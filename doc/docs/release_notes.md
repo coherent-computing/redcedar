@@ -11,6 +11,8 @@ This section presents a brief record of relevant changes made to each version th
 
 - **Faster optimizer** -- When the optimizer tries several values of a parameter, the circuits for all of them now go to the simulator or quantum computer in one submission, instead of one submission per value. The optimizer code is also simpler. In our tests, an 8-qubit, one-layer Qiskit training went from 56 s to 51 s, with the same test accuracy.
 
+- **Repetitions setting** -- `num_repetitions` sets how many times the optimizer goes through the nodes of each layer (default 1). With 2, every node is optimized a second time, starting from the first pass's values; training takes about twice as long. Set it on the web app's Training Settings page, beside Nodes to Optimize per Layer, or with `settings={"num_repetitions": 2}` in the SDK (`--set num_repetitions=2` on the command line).
+
 - **Bug fix: CUDA-Q on several GPUs with more than two classes** -- The command-line workflow run on several GPUs with MPI (`RC_PARALLEL=1`) stopped with a `KeyError` on every process except the first when the model had more than one prediction qubit. Fixed; such models now train on 16 GPUs.
 
 - **CUDA-Q with one setting** -- The command-line workflows (`run_qml_workflow.py`, for classification and regression) take `-a cudaq` or `-a qiskit`, like the server's start script. With `-a cudaq`, neither `RC_CIRCUIT_API` nor `RC_EXECUTOR` needs to be set in the environment.
@@ -20,8 +22,6 @@ This section presents a brief record of relevant changes made to each version th
 - **Missing values are named** -- A training file with empty cells used to give only "Missing values are not supported." The message now lists each column with empty cells and how many, and the number of rows affected. It appears when the file is checked after upload and when training starts.
 
 - **Web app: classes with no test rows** -- The per-class results showed 0.0% for a class that had no rows in the test set. They now show a dash.
-
-- **Repetitions setting** -- `num_repetitions` sets how many times the optimizer goes through the nodes of each layer (default 1). With 2, every node is optimized a second time, starting from the first pass's values; training takes about twice as long. Set it on the web app's Training Settings page, beside Nodes to Optimize per Layer, or with `settings={"num_repetitions": 2}` in the SDK (`--set num_repetitions=2` on the command line).
 
 - **Web app: unlabeled datasets and an overview diagram** -- The files a trained model classifies or predicts are now called unlabeled datasets (they were sample datasets), in the menu and on the pages. The Overview page has a diagram of how a training dataset becomes a model, and how the model turns an unlabeled dataset into predictions.
 
