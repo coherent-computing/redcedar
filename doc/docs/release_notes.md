@@ -7,7 +7,7 @@ This section presents a brief record of relevant changes made to each version th
 
 ### Release 2.1 - 2 December 2026
 
-- **Remote compute servers** -- A Red Cedar server can now run as a worker that connects out to the central server users work with and announces itself there. Because the worker opens the connection, it needs no open port and can provide compute from behind a firewall, such as a GPU workstation or an HPC node. A super user selects the active worker under Admin > Servers; jobs then run on it, and return to the central server if it disconnects. Workers sign in with a super user's SDK key and keep their own uploads and trained models. The feature is visible to super users only.
+- **Remote compute servers** -- A Red Cedar server can now run as a worker that connects out to the central server users work with and announces itself there. Because the worker opens the connection, it needs no open port and can provide compute from behind a firewall, such as a GPU workstation or an HPC node. A super user selects the active worker under Admin > Servers; jobs then run on it, and return to the central server if it disconnects. The active worker can't be changed while it has a job running or queued. Catalog datasets kept only on the central server can be used while a worker is active. Workers sign in with a super user's SDK key and keep their own uploads and trained models. The feature is visible to super users only.
 
 - **Faster optimizer** -- When the optimizer tries several values of a parameter, the circuits for all of them now go to the simulator or quantum computer in one submission, instead of one submission per value. The optimizer code is also simpler. In our tests, an 8-qubit, one-layer Qiskit training went from 56 s to 51 s, with the same test accuracy.
 
@@ -20,6 +20,8 @@ This section presents a brief record of relevant changes made to each version th
 - **Missing values are named** -- A training file with empty cells used to give only "Missing values are not supported." The message now lists each column with empty cells and how many, and the number of rows affected. It appears when the file is checked after upload and when training starts.
 
 - **Web app: classes with no test rows** -- The per-class results showed 0.0% for a class that had no rows in the test set. They now show a dash.
+
+- **Web app: unlabeled datasets and an overview diagram** -- The files a trained model classifies or predicts are now called unlabeled datasets (they were sample datasets), in the menu and on the pages. The Overview page has a diagram of how a training dataset becomes a model, and how the model turns an unlabeled dataset into predictions.
 
 - **SDK 2.1.0** -- The SDK itself has no changes in this release; its version follows the server's. It works with 2.0 and 2.1 servers.
 

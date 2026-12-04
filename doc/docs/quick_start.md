@@ -101,7 +101,7 @@ Now use the trained model on samples whose class is not yet known. This file has
 training file, without the class column, since the class is what you want to find out:
 
 ```python
-results = client.inference.run(model["train_id"], "unclassified.csv")
+results = client.inference.run(model["train_id"], "unlabeled.csv")
 
 for row in results["predictions"][:5]:
     print(row["prediction"], row["probabilities"])

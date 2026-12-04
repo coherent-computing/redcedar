@@ -173,9 +173,9 @@ training can't use the file as it is, or `None`), and how training will use it: 
 `regression`), `target` (the target column's name, `None` without a header row) and `classes`; and `models`,
 the number of trained models that need the file.
 
-There are two kinds of uploaded files: training datasets, and sample datasets, the rows a trained model
-classifies or predicts. A file passed to `inference.run()` by path is uploaded as a sample dataset, and a
-sample file identical to one you already uploaded (same name and contents) is not stored again: the earlier
+There are two kinds of uploaded files: training datasets, and unlabeled datasets, the rows a trained model
+classifies or predicts. A file passed to `inference.run()` by path is uploaded as an unlabeled dataset, and an
+unlabeled file identical to one you already uploaded (same name and contents) is not stored again: the earlier
 one is used. `datasets.uploads(kind="samples")` lists them, and `datasets.upload(path, kind="samples")`
 uploads one.
 
@@ -381,7 +381,7 @@ Runs a trained model on new rows and returns one result per row.
 | Argument | Type | Default | Description |
 |----------|------|---------|-------------|
 | `train_id` | str | required | The model, from `training.run()` |
-| `data` | str | required | A CSV file path (uploaded as a sample dataset), or a dataset ID from `datasets.upload()` |
+| `data` | str | required | A CSV file path (uploaded as an unlabeled dataset), or a dataset ID from `datasets.upload()` |
 | `layer` | int | highest layer | Which layer of the model to use |
 | `output` | str | `None` | Also write the results to this CSV file |
 | `settings` | dict | `None` | Execution settings only (`backend`, `parallelize`) |
