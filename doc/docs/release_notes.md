@@ -13,6 +13,8 @@ This section presents a brief record of relevant changes made to each version th
 
 - **Repetitions setting** -- `num_repetitions` sets how many times the optimizer goes through the nodes of each layer (default 1). With 2, every node is optimized a second time, starting from the first pass's values; training takes about twice as long. Set it on the web app's Training Settings page, beside Nodes to Optimize per Layer, or with `settings={"num_repetitions": 2}` in the SDK (`--set num_repetitions=2` on the command line).
 
+- **Quantum regression reports the same scores as the random forest** -- After training, a quantum regression model reports the test mean absolute error and R², in the target's units, as the random forest does: on the web app's Training page, in each layer's results and in the SDK's `training.run()` result. Evaluate (`training.evaluate()`) reports R² too. The training loss is still shown, but it is measured on targets scaled to 0-1, so it can't be compared with the forest's numbers. For regression the web app no longer shows accuracy, which applies to classes only, and Training Analysis now shows a regression model's test loss over training (it showed nothing before).
+
 - **Bug fix: CUDA-Q on several GPUs with more than two classes** -- The command-line workflow run on several GPUs with MPI (`RC_PARALLEL=1`) stopped with a `KeyError` on every process except the first when the model had more than one prediction qubit. Fixed; such models now train on 16 GPUs.
 
 - **CUDA-Q with one setting** -- The command-line workflows (`run_qml_workflow.py`, for classification and regression) take `-a cudaq` or `-a qiskit`, like the server's start script. With `-a cudaq`, neither `RC_CIRCUIT_API` nor `RC_EXECUTOR` needs to be set in the environment.

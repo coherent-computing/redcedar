@@ -233,8 +233,11 @@ Returns a dict with `train_id`, `task`, `train_samples`, `test_samples`, `total_
 - `history`: the training curves, by layer. Each layer has a list of `{iteration, train_loss, train_accuracy}`
   (no `train_accuracy` for regression).
 - `validation`: the test results at the end of each layer, by layer: `test_loss`, `test_accuracy`,
-  `test_accuracy_per_class`, `test_loss_per_class`, `num_parameters` and timings. Regression has `test_loss`
-  only. With `test_size=0` the test values are `None`.
+  `test_accuracy_per_class`, `test_loss_per_class`, `num_parameters` and timings. Regression has `test_loss`,
+  `mean_absolute_error` and `r2` instead (the last two in the target's units, as `training.evaluate()` reports
+  them; needs a 2.1 server). With `test_size=0` the test values are `None`.
+- For regression, `mean_absolute_error` and `r2`: the last layer's, on the test rows (the random forest
+  reports the same two; none with `test_size=0`; needs a 2.1 server).
 
 ```python
 import matplotlib.pyplot as plt
@@ -354,8 +357,9 @@ for cls in report["per_class"]:
 
 Returns a dict with `train_id`, `layer`, `task`, `overall_accuracy`, `overall_loss`, `test_samples`,
 `num_classes`, `per_class` (a list of dicts with `class`, `accuracy`, `loss`, `samples`), and timings. For a
-regression model, `overall_accuracy` is `None`, `per_class` is empty, and `mean_absolute_error` gives the
-average error in the target's units. It reports on the held-out rows as a whole; for a result per row, use
+regression model, `overall_accuracy` is `None`, `per_class` is empty, `mean_absolute_error` gives the
+average error in the target's units, and `r2` how much of the target's spread the model explains (1 is
+perfect; a 2.1 server). It reports on the held-out rows as a whole; for a result per row, use
 `inference.run()`. At most 400 held-out rows are scored.
 
 ### `client.training.analyze(train_id, layer=None, verbose=False, on_progress=None)`
