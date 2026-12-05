@@ -15,6 +15,8 @@ This section presents a brief record of relevant changes made to each version th
 
 - **Quantum regression reports the same scores as the random forest** -- After training, a quantum regression model reports the test mean absolute error and R², in the target's units, as the random forest does: on the web app's Training page, in each layer's results and in the SDK's `training.run()` result. Evaluate (`training.evaluate()`) reports R² too. The training loss is still shown, but it is measured on targets scaled to 0-1, so it can't be compared with the forest's numbers. For regression the web app no longer shows accuracy, which applies to classes only, and Training Analysis now shows a regression model's test loss over training (it showed nothing before).
 
+- **Regression training fixes** -- Quantum regression now scales the target with the range of the training targets, saved with the model; before, it used the range of whichever rows it saw first, which could shift every prediction. The optimizer compares each update with the actual target values, and the huber loss is computed on the error itself. Regression models trained with an earlier version should be retrained.
+
 - **Bug fix: CUDA-Q on several GPUs with more than two classes** -- The command-line workflow run on several GPUs with MPI (`RC_PARALLEL=1`) stopped with a `KeyError` on every process except the first when the model had more than one prediction qubit. Fixed; such models now train on 16 GPUs.
 
 - **CUDA-Q with one setting** -- The command-line workflows (`run_qml_workflow.py`, for classification and regression) take `-a cudaq` or `-a qiskit`, like the server's start script. With `-a cudaq`, neither `RC_CIRCUIT_API` nor `RC_EXECUTOR` needs to be set in the environment.
