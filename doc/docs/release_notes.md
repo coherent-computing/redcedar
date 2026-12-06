@@ -5,7 +5,7 @@ This section presents a brief record of relevant changes made to each version th
 
 ## Version 2.1 Release Notes
 
-### Release 2.1 - 2 December 2026
+### Release 2.1 - 6 December 2026
 
 - **Remote compute servers** -- A Red Cedar server can now run as a worker that connects out to the central server users work with and announces itself there. Because the worker opens the connection, it needs no open port and can provide compute from behind a firewall, such as a GPU workstation or an HPC node. A super user selects the active worker under Admin > Servers; jobs then run on it, and return to the central server if it disconnects. The active worker can't be changed while it has a job running or queued. Catalog datasets kept only on the central server can be used while a worker is active. Workers sign in with a super user's SDK key and keep their own uploads and trained models. The feature is visible to super users only.
 
