@@ -38,7 +38,7 @@ key, or set it once in your shell as `REDCEDAR_API_KEY`:
 import redcedar
 
 client = redcedar.connect(api_key="<the BACKEND_API_KEY value from run_server.sh>")
-print(client.status())          # {'ok': True, 'server_version': '0.93', 'sdk_version': '0.93.0'}
+print(client.status())          # {'ok': True, 'server_version': '2.1.1', 'sdk_version': '2.1.1'}
 ```
 
 Without the key, `status()` and the dataset list still work, but training, analysis and the other calls are

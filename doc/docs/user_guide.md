@@ -57,7 +57,7 @@ key to `connect()`, or set it once as `REDCEDAR_API_KEY`:
 import redcedar
 
 client = redcedar.connect(api_key="<the BACKEND_API_KEY value from run_server.sh>")
-print(client.status())   # {'ok': True, 'server_version': '0.93', 'sdk_version': '0.93.0'}
+print(client.status())   # {'ok': True, 'server_version': '2.1.1', 'sdk_version': '2.1.1'}
 ```
 
 Without the key, `status()` and `datasets.list()` still work, but training, analysis, inference and explainable
@@ -65,7 +65,7 @@ AI are refused (`422`, no key; `403`, a wrong key). This key belongs to the serv
 your personal API key instead (next section).
 
 `status()` also tells you which versions you are using: the server's version (`client.server_version` gives it
-on its own) and the SDK's. The SDK's version follows the server's (SDK 0.93.x goes with server 0.93).
+on its own) and the SDK's. The SDK's version follows the server's (SDK 2.1.x goes with server 2.1.x).
 
 In `REDCEDAR_URL`, use `127.0.0.1` rather than `localhost` for a server on your own machine. On Windows,
 `localhost` is tried first as IPv6 (`::1`), which the server doesn't listen on, and every request then waits
@@ -130,6 +130,9 @@ the answer the model learns. A CSV file is the usual way to provide one.
   AI uses to name features. Without one, columns are known by position only.
 - **One caveat:** a file without a header whose last column holds text labels (such as `M`/`B`) has text in its
   first row and would be read as having a header. Give such files a header row.
+- **Empty cells** are not supported. Training stops with a message that lists each column with empty cells, how
+  many, and the number of rows affected; the web app shows it when you upload the file. Fill or remove them
+  first.
 - **Features** are numbers. Red Cedar scales, normalizes and compresses them as part of training (see
   [Data preparation](#data-preparation) under Settings).
 - **Columns that are not features** are left out by themselves, so you don't need to remove them first:
@@ -315,8 +318,9 @@ A regression model predicts a number. The circuit encodes the target as a binary
 `num_qubits_target` qubits (default 2, taken from `num_qubits`); the prediction is the average of that number
 over the measured outcomes, scaled to the range of the training targets, so predictions stay between the
 smallest and largest target seen in training. Its test result is a loss (`loss_type`, default
-`"weighted_hamming"`); `training.evaluate()` and `inference.run()` also give the mean absolute error, in the
-target's units. Explainable AI works with classification models only.
+`"weighted_hamming"`), measured on targets scaled to 0-1, so it can't be compared with the random forest's
+numbers. `training.run()` and `training.evaluate()` also give the mean absolute error and R², and
+`inference.run()` the mean absolute error, in the target's units. Explainable AI works with classification models only.
 
 ### `client.training.status(train_id)` and `client.training.stop(train_id)`
 
@@ -704,7 +708,7 @@ The split into training and test rows is set with the `train_size`, `test_size` 
 | Key | Default | Description |
 |-----|---------|-------------|
 | `num_qubits_target` | 2 | Qubits that encode the target, out of `num_qubits` |
-| `loss_type` | `"weighted_hamming"` | Regression loss: `"weighted_hamming"`, `"hamming"` or `"huber"` |
+| `loss_type` | `"weighted_hamming"` | Regression loss: `"weighted_hamming"`, `"hamming"`, `"huber"` or `"mse"` (`"mse"` needs a 2.1.1 server) |
 
 ### Execution
 

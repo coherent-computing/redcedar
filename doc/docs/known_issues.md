@@ -30,7 +30,7 @@ These are fundamental limitations in the current implementation. Some may be rel
 
 #### CUDA-Q
 
-- **CUDA-Q samples; the Qiskit simulator is exact.** CUDA-Q always estimates probabilities from shots. When no shot count is set, training, validation and inference on CUDA-Q use 100 shots, while the Qiskit statevector simulator computes exact probabilities. Results on the two APIs therefore differ somewhat for the same settings and seed. Explainable AI on CUDA-Q uses 10000 shots; this is a temporary value and will become a setting.
+- **CUDA-Q samples; the Qiskit simulator is exact.** CUDA-Q always estimates probabilities from shots. When no shot count is set, training, validation and inference on CUDA-Q use 1,000 shots, while the Qiskit statevector simulator computes exact probabilities. Results on the two APIs therefore differ somewhat for the same settings and seed. Because CUDA-Q's results are sampled, its training measures the current loss again on every update, which Qiskit's exact results make unnecessary, so CUDA-Q training runs about 50% more circuits. Explainable AI on CUDA-Q uses 10000 shots; this is a temporary value and will become a setting.
 
 - **Seeds don't make MPI multi-GPU runs repeatable yet.** In the circuit-parallel (`RC_PARALLEL=1`) and hybrid (`RC_GPUS_PER_CIRCUIT`) modes, the execution library sets the CUDA-Q target again inside its multi-GPU code, which drops the seed. Results are valid, but two runs with the same seed can differ. Single-GPU runs, and runs that spread one circuit across several GPUs, are seeded normally.
 
@@ -61,10 +61,6 @@ These are specific bugs or issues that may be fixed in future releases.
 #### Regression
 
 - **Regression predictions are not useful yet.** On the Energy Efficiency example (`05_regression.ipynb` in the examples), the model predicts about the same value for every sample, near the top of the target range, and its mean absolute error is larger than that of always predicting the average training value. The training loss falls while the test loss does not improve. Classification is not affected.
-
-#### Output
-
-- **Training logs a `DEBUG:` line on every parameter update.** The line comes from `quantum_learning/optimizer.py` and makes the server's training log much longer. The SDK shows it only with `verbose="log"`. It does not affect results.
 
 #### Tests
 

@@ -5,6 +5,22 @@ This section presents a brief record of relevant changes made to each version th
 
 ## Version 2.1 Release Notes
 
+### Release 2.1.1 - 14 December 2026
+
+- **Regression: the target is scaled when the data is prepared** -- A regression model's target is now scaled to 0-1 when the training data is prepared, and the scaling is saved with the model's preprocessing, so evaluation and predictions scale their targets the same way. For the `huber` and `mse` losses, the optimizer now works on each row's prediction error instead of the model's raw output (`mse` was not accepted by the optimizer before). Regression models trained with 2.1 should be retrained.
+
+- **CUDA-Q training shows measured results** -- On CUDA-Q, the loss and accuracy shown during training were the optimizer's own forecast rather than measured values, and the loss appeared to jump up at the start of each new layer. They are now measured on every update, so they are real values, as Qiskit's are. Without a shot count, CUDA-Q now samples 1,000 shots per circuit instead of 100: at 100 shots the noise was larger than the changes the optimizer looks for, and training stalled. CUDA-Q models now train to about the same loss as Qiskit's exact simulation. Measuring on every update runs more circuits, so CUDA-Q training takes longer (an 8-qubit training on one GPU about 40% longer). Qiskit is not affected. A faster way to get exact results on CUDA-Q is planned.
+
+- **Several GPUs for a compute server** -- A CUDA-Q worker can now run on several GPUs with MPI, for example on an HPC node: `srun_worker.sh` starts it on all GPUs of the Slurm allocation, or on `-g N` of them. The first process runs the server and the optimizer, and the circuits of each step are split over all GPUs. A worker on one GPU (`run_worker.sh`) now sets up CUDA-Q before it connects, so the first training no longer includes that setup.
+
+- **Worker scripts** -- Workers now start with their own scripts: `run_worker.sh` (one GPU, or CPU for Qiskit) or `srun_worker.sh` (several GPUs). `run_server.sh` again only runs a server; in 2.1 a worker started with `run_server.sh --connect`, which now stops with a message pointing to `run_worker.sh`.
+
+- **Faster CUDA-Q circuits** -- CUDA-Q circuits now measure only the qubits the model reads its prediction from, as Qiskit does, instead of every qubit, and the model's parameter values are prepared once per set rather than once per circuit. Training results are unchanged.
+
+- **Node order on CUDA-Q** -- The entanglement nets now share their structure between Qiskit and CUDA-Q, so CUDA-Q follows the Node Order settings Sub-net first and New nodes only, as Qiskit does. Before, CUDA-Q ran them as Sequential.
+
+- **Training log** -- Each training's log now starts with the number of qubits and how the circuits run (for example "CUDA-Q nvidia, parallel on 4 GPUs (MPI)", or "Qiskit statevector"), and ends with a table of how many circuits ran, the time spent running them and the time spent in the rest of the training. With several GPUs it also shows each GPU's share.
+
 ### Release 2.1 - 6 December 2026
 
 - **Remote compute servers** -- A Red Cedar server can now run as a worker that connects out to the central server users work with and announces itself there. Because the worker opens the connection, it needs no open port and can provide compute from behind a firewall, such as a GPU workstation or an HPC node. A super user selects the active worker under Admin > Servers; jobs then run on it, and return to the central server if it disconnects. The active worker can't be changed while it has a job running or queued. Catalog datasets kept only on the central server can be used while a worker is active. Workers sign in with a super user's SDK key and keep their own uploads and trained models. The feature is visible to super users only.
