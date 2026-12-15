@@ -4,6 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "redcedar"
+# Keep in step with the Red Cedar release (git tag on red-cedar main, e.g. 2.1.1) and with
+# __version__ in redcedar/__init__.py and version in red-cedar/pyproject.toml.
 version = "2.1.1"
 description = "Python client for the Red Cedar quantum machine learning server"
 readme = "README.md"
