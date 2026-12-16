@@ -5,9 +5,9 @@ This section presents a brief record of relevant changes made to each version th
 
 ## Version 2.1 Release Notes
 
-### Release 2.1.1 - 14 December 2026
+### Release 2.1.1 - 16 December 2026
 
-- **Regression: the target is scaled when the data is prepared** -- A regression model's target is now scaled to 0-1 when the training data is prepared, and the scaling is saved with the model's preprocessing, so evaluation and predictions scale their targets the same way. For the `huber` and `mse` losses, the optimizer now works on each row's prediction error instead of the model's raw output (`mse` was not accepted by the optimizer before). Regression models trained with 2.1 should be retrained.
+- **Regression predicts much better** -- On the Energy Efficiency example (`05_regression.ipynb`), the predictions are now off by 4.7 on average, about half the error of always guessing the average (9.3); with 2.0 they were off by 19.7. A regression model's target is now scaled to 0-1 when the training data is prepared, and the scaling is saved with the model's preprocessing, so evaluation and predictions scale their targets the same way. For the `huber` and `mse` losses, the optimizer now works on each row's prediction error instead of the model's raw output (`mse` was not accepted by the optimizer before). Regression models trained with 2.1 still work and give the same results as before; train them again to get the better predictions.
 
 - **CUDA-Q training shows measured results** -- On CUDA-Q, the loss and accuracy shown during training were the optimizer's own forecast rather than measured values, and the loss appeared to jump up at the start of each new layer. They are now measured on every update, so they are real values, as Qiskit's are. Without a shot count, CUDA-Q now samples 1,000 shots per circuit instead of 100: at 100 shots the noise was larger than the changes the optimizer looks for, and training stalled. CUDA-Q models now train to about the same loss as Qiskit's exact simulation. Measuring on every update runs more circuits, so CUDA-Q training takes longer (an 8-qubit training on one GPU about 40% longer). Qiskit is not affected. A faster way to get exact results on CUDA-Q is planned.
 

@@ -60,7 +60,7 @@ These are specific bugs or issues that may be fixed in future releases.
 
 #### Regression
 
-- **Regression predictions are not useful yet.** On the Energy Efficiency example (`05_regression.ipynb` in the examples), the model predicts about the same value for every sample, near the top of the target range, and its mean absolute error is larger than that of always predicting the average training value. The training loss falls while the test loss does not improve. Classification is not affected.
+- **Regression results depend on the dataset and the seed.** On the Energy Efficiency example (`05_regression.ipynb` in the examples), the mean absolute error is about half that of always predicting the average training value. On the Diabetes Progression dataset, the model does no better than that average. Check R² in the training results or with `training.evaluate()` (0 means no better than the average, 1 is perfect), try another `seed`, and compare with a [random forest](user_guide.md#random-forest) trained on the same file.
 
 #### Tests
 
