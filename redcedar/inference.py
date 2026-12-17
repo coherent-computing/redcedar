@@ -62,7 +62,7 @@ class InferenceManager:
         return result
 
     def models(self, limit=None):
-        """List your trained models, newest first (the server keeps your 20 newest).
+        """List your trained models, newest first (the server keeps your 100 newest).
 
         Args:
             limit: At most this many; None (the default) lists all of them.

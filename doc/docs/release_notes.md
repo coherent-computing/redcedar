@@ -3,6 +3,10 @@
 **Red Cedar** is continually evolving, with issues fixed and enhancements made to add features.
 This section presents a brief record of relevant changes made to each version that has been released. Latest version is at the top.
 
+## Next Release (in development)
+
+- **More trained models are kept** -- Each signed-in user now keeps their 100 newest models on a server instead of 20. As before, a training that takes a user past the limit deletes their oldest models (see [Known Issues](known_issues.md)).
+
 ## Version 2.1 Release Notes
 
 ### Release 2.1.1 - 16 December 2026
