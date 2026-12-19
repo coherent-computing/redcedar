@@ -3,7 +3,13 @@
 **Red Cedar** is continually evolving, with issues fixed and enhancements made to add features.
 This section presents a brief record of relevant changes made to each version that has been released. Latest version is at the top.
 
-## Next Release (in development)
+## Version 2.2 Release Notes
+
+### Release 2.2 - in development
+
+- **A prediction for every row, from one method** -- The quantum learning framework has a new method, `evaluate()`, beside `train()` and `validate()`. It runs a trained model on any rows and returns the prediction for each one: the class, the probability of every class, or the regression value. Predictions on new rows and the regression scores (mean absolute error and R²) now use it, and the regression loss reads the model's output with the same code. Results are the same as in 2.1.1, on Qiskit and CUDA-Q.
+
+- **Circuit structures on CUDA-Q** -- CUDA-Q now builds the circuit structure you choose (`circuit_structure`): `bipartite`, `funnel` or `qcnn2`, the same circuits as Qiskit. Before, it built `bipartite` whatever was chosen. Any other name now stops the training with an error on both.
 
 - **More trained models are kept** -- Each signed-in user now keeps their 100 newest models on a server instead of 20. As before, a training that takes a user past the limit deletes their oldest models (see [Known Issues](known_issues.md)).
 
