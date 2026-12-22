@@ -19,6 +19,8 @@ This section presents a brief record of relevant changes made to each version th
 
 - **More uploaded files are kept** -- Each signed-in user now keeps their 50 newest uploaded files of each kind (training files, and files of rows to classify) on a server instead of 20. As before, an upload that takes a user past the limit deletes their oldest file of that kind, unless a trained model still needs it.
 
+- **Workers reconnect sooner** -- When a worker's network connection fails, it now tries again after 1 second, then at most every 15 seconds. Before, the wait grew to 60 seconds and stayed there after later failures too.
+
 ## Version 2.1 Release Notes
 
 ### Release 2.1.1 - 16 December 2026
