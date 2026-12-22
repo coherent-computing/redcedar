@@ -7,11 +7,17 @@ This section presents a brief record of relevant changes made to each version th
 
 ### Release 2.2 - in development
 
+- **Your own datasets in the web app** -- The web app's Datasets menu now has two pages: Example Datasets, the ready-made ones, and My Datasets, your own. A dataset of your own is one labeled file, plus any number of files of rows to classify, each with a file of their answers (the actual classes or values) when you have one. Add a dataset with its labeled file, and add rows to classify and answers later. The dataset in use is shown at the top of both pages, with a choice of how training uses its rows: keep 20% aside to test the model, as before (Evaluate tests the model on them), or train on all rows, for a model you will use on new rows (`test_size=0` in the SDK). The Classification and Regression pages list the files of the model's own dataset first. Your datasets stay the same when another server is active. Files uploaded earlier, or with the Python client, are under Other Files on My Datasets.
+
+- **Score predictions in the web app** -- After you classify rows, or predict their values, a new step on the same page compares the predictions with the answers, when you know them: the dataset's answers with one click, a CSV file from your computer, or the target column when the rows still have it. Rows are matched by an ID column that both files have (for example `patient_id`), so the answers may be in another order or leave some rows out; otherwise they are matched by row order. For classification you see the accuracy, the results for each class and which rows are wrong; for regression the mean absolute error, R² and the error of each row. Download Predictions saves a file with one line for each row (with its ID when the rows have one), and after scoring also each answer and whether the prediction was right; Download Score Summary saves the totals.
+
 - **A prediction for every row, from one method** -- The quantum learning framework has a new method, `evaluate()`, beside `train()` and `validate()`. It runs a trained model on any rows and returns the prediction for each one: the class, the probability of every class, or the regression value. Predictions on new rows and the regression scores (mean absolute error and R²) now use it, and the regression loss reads the model's output with the same code. Results are the same as in 2.1.1, on Qiskit and CUDA-Q.
 
 - **Circuit structures on CUDA-Q** -- CUDA-Q now builds the circuit structure you choose (`circuit_structure`): `bipartite`, `funnel` or `qcnn2`, the same circuits as Qiskit. Before, it built `bipartite` whatever was chosen. Any other name now stops the training with an error on both.
 
 - **More trained models are kept** -- Each signed-in user now keeps their 100 newest models on a server instead of 20. As before, a training that takes a user past the limit deletes their oldest models (see [Known Issues](known_issues.md)).
+
+- **More uploaded files are kept** -- Each signed-in user now keeps their 50 newest uploaded files of each kind (training files, and files of rows to classify) on a server instead of 20. As before, an upload that takes a user past the limit deletes their oldest file of that kind, unless a trained model still needs it.
 
 ## Version 2.1 Release Notes
 
