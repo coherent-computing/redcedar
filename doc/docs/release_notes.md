@@ -21,6 +21,8 @@ This section presents a brief record of relevant changes made to each version th
 
 - **Workers reconnect sooner** -- When a worker's network connection fails, it now tries again after 1 second, then at most every 15 seconds. Before, the wait grew to 60 seconds and stayed there after later failures too.
 
+- **Large results arrive faster in the SDK** -- The Python client took about four times as long to read a job's result each time the result doubled in size, so a result of several MB could take half a minute. It now takes less than a second.
+
 ## Version 2.1 Release Notes
 
 ### Release 2.1.1 - 16 December 2026
