@@ -53,6 +53,19 @@ def _raise_for_status(resp):
     raise requests.HTTPError(msg, response=resp)
 
 
+def _stream_lines(resp):
+    """The lines of a streamed response, as they arrive. resp.iter_lines() does the same, but
+    it goes over the whole unfinished line again with every piece it reads, which took
+    27 seconds for a line of 6.6 MB (a full explainable distribution can be that long)."""
+    parts = []   # the pieces of the unfinished line
+    for piece in resp.iter_content(chunk_size=512, decode_unicode=True):
+        *ends, rest = piece.split("\n")
+        for end in ends:
+            yield "".join(parts) + end
+            parts = []
+        parts.append(rest)
+
+
 class _ProgressLine:
     """A job's verbose output: one line, rewritten on each progress update, with a dot
     added while the job is quiet so it's clear it's still working. The dots come every
@@ -231,9 +244,7 @@ class RedCedarClient:
         event_type = "message"
         data_buf = ""
 
-        for line in resp.iter_lines(decode_unicode=True):
-            if line is None:
-                continue
+        for line in _stream_lines(resp):
             if line == "":
                 # End of event
                 if data_buf:
