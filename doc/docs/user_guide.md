@@ -482,7 +482,7 @@ columns; one with many small shares is a broad mix.
 | Argument | Type | Default | Description |
 |----------|------|---------|-------------|
 | `train_id` | str | required | The model, from `training.run()` |
-| `settings` | dict | `None` | Execution settings only (`backend`, `parallelize`) |
+| `settings` | dict | `None` | Execution settings (`backend`, `parallelize`) and `distribution_limit` ([below](#the-distributions)) |
 | `verbose` | bool or `"log"` | `False` | Print progress to stdout; `"log"` adds the server's log ([Progress](#progress)) |
 | `on_progress` | callable | `None` | Called with `(percent, message)` on each update |
 
@@ -499,7 +499,8 @@ for qid, val in explanation["convergence"].items():
 Returns a dict with `train_id`, `layer`, `dataset_name`, `num_qubits`, `num_class_qubits`, `class_range`,
 `qubit_map` (a list of dicts with `qubit`, `feature_index`, `feature_name`, `bits`, `bit`, `made_of`,
 `importance`), `feature_importances` (below),
-`convergence` (class qubit ID to convergence value), `distributions`, `feature_indices`, and timings.
+`convergence` (class qubit ID to convergence value), `distributions`, `distribution_limit` and
+`distribution_sizes` ([below](#the-distributions)), `feature_indices`, and timings.
 
 A feature can be encoded on more than one data qubit (with `bits_type` `"2"` or `"3"`, or the default
 `"importance"`, which gives the more informative features more qubits). `qubit_map` then has one importance
@@ -513,6 +514,28 @@ for f in explanation["feature_importances"]:
     qubits = ", ".join(f"q{q['qubit']} {q['importance']:.0%}" for q in f["qubits"])
     print(f"{f['feature_name']}: {f['importance']:.1%} ({qubits})")
 ```
+
+### The Distributions
+
+`distributions` shows which patterns of the data qubits the model relies on. For each class qubit it is a list of
+dicts with `key` (the bits of each feature, in order) and `probability`, most likely first. By default it has the
+20 most likely patterns. Set `distribution_limit` to get another number of them, or to `None` to get them all:
+
+```python
+explanation = client.explainable.run(train_id, settings={"distribution_limit": None})
+
+print(explanation["distribution_sizes"])              # how many there are for each class qubit
+for p in explanation["distributions"]["0"][:5]:       # class qubit 0
+    print(p["key"], f"{p['probability']:.1%}")
+```
+
+`distribution_sizes` counts the patterns before the limit is applied. With Qiskit's exact simulation, all of them
+means every possible pattern. On CUDA-Q (10,000 shots) and on quantum hardware it means the patterns that were
+measured, which for a larger model can be far fewer. The number of possible patterns doubles with each data
+qubit: all 8,192 for 13 data qubits are about 1 MB.
+
+The limit changes only what is returned. The importances and the convergence always use every pattern. The setting
+is new in Red Cedar 2.2 (an earlier server always returns 20), and a random forest has no distributions.
 
 ## Random Forest
 
@@ -663,7 +686,8 @@ next one.
 
 `training.run()` takes all settings. `training.evaluate()`, `inference.run()` and `explainable.run()` use the
 model's own settings, fixed when it was trained; their `settings=` changes only how the circuits are run
-(`backend`, `parallelize`).
+(`backend`, `parallelize`) and, for `explainable.run()`, how much of the result comes back
+([`distribution_limit`](#the-distributions)).
 
 ### Circuit and Architecture
 

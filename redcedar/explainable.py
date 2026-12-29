@@ -17,7 +17,9 @@ class ExplainableManager:
             train_id: Training job ID (from training.run() result).
             verbose: Print progress to stdout; "log" also prints the server's log for the job.
             on_progress: Callback(percent, message) for progress updates.
-            settings: Optional dict of runtime overrides (e.g. backend, parallelize).
+            settings: Optional dict of runtime overrides (e.g. backend, parallelize), and
+                distribution_limit: how many bit patterns to return for each class
+                qubit, most likely first (default 20; None returns all of them).
 
         Returns:
             Dict with feature_importances (one per feature, most important first;

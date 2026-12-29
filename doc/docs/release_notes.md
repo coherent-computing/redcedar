@@ -15,6 +15,8 @@ This section presents a brief record of relevant changes made to each version th
 
 - **Circuit structures on CUDA-Q** -- CUDA-Q now builds the circuit structure you choose (`circuit_structure`): `bipartite`, `funnel` or `qcnn2`, the same circuits as Qiskit. Before, it built `bipartite` whatever was chosen. Any other name now stops the training with an error on both.
 
+- **The full explainable distribution** -- Explainable AI finds how likely each pattern of the data qubits is, and returned only the 20 most likely for each class qubit. The new setting `distribution_limit` returns as many as you ask for, or all of them: `client.explainable.run(train_id, settings={"distribution_limit": None})`. The default is still 20, and the web app still shows 20. On CUDA-Q and quantum hardware, all of them means the patterns that were measured. See [The Distributions](user_guide.md#the-distributions).
+
 - **More trained models are kept** -- Each signed-in user now keeps their 100 newest models on a server instead of 20. As before, a training that takes a user past the limit deletes their oldest models (see [Known Issues](known_issues.md)).
 
 - **More uploaded files are kept** -- Each signed-in user now keeps their 50 newest uploaded files of each kind (training files, and files of rows to classify) on a server instead of 20. As before, an upload that takes a user past the limit deletes their oldest file of that kind, unless a trained model still needs it.
