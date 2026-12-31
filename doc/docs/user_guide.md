@@ -620,6 +620,8 @@ dataset can take many minutes. It uses 50 training rows, picked at random but th
 model; `interaction_samples` sets another number, up to 400. The result also has `interaction_order` and
 `interaction_samples`, the rows used. New in Red Cedar 2.2; an earlier server returns only the importances.
 
+To end it early, see [Stopping a Job](#stopping-a-job).
+
 ## Dataset Analysis
 
 Three calls help you understand a dataset before training. All three take a catalog ID or a dataset ID from
@@ -893,6 +895,37 @@ def my_callback(percent, message):
 model = client.training.run("my_data.csv", verbose=True, on_progress=my_callback)
 ```
 
+### Stopping a Job
+
+`client.stop(job_id)` asks the server to stop a running job: training, evaluation, inference or explainable AI.
+Every call waits until its job ends, so start it in another thread and call `stop()` while it runs, or call `stop()`
+from another notebook. The waiting call then raises `RuntimeError`. The client keeps the ID of the job it submitted
+last; for training it is the `train_id`:
+
+```python
+import threading, time
+
+def explain_in_background():
+    try:
+        client.explainable.run(train_id, verbose=True)
+    except RuntimeError as e:
+        print("Ended:", e)
+
+thread = threading.Thread(target=explain_in_background)
+thread.start()
+time.sleep(5)
+client.stop(client._last_job_id)
+thread.join()
+```
+
+- A job stops at its next step, so one that is on its last step still finishes. Explaining a quantum model takes one
+  step per class qubit; with two classes that is a single step.
+- A job that is still waiting in the queue, or has already ended, can't be stopped (`requests.HTTPError`, 404 or 409).
+- Interrupting a notebook cell only stops waiting for the job, which goes on running on the server. In
+  [local mode](#local-mode-for-development) interrupting ends the job, and `stop()` works for training only.
+
+`client.training.stop(train_id)` does the same for training.
+
 ### Errors
 
 The SDK raises standard Python exceptions:
@@ -902,7 +935,7 @@ The SDK raises standard Python exceptions:
 - **`requests.HTTPError`**: the server returned an error, such as 404 for a training job that doesn't exist or
   401 for a wrong API key.
 - **`RuntimeError`**: a job failed (the server's error message is included), or it was stopped with
-  `training.stop()` (`"Training stopped"`).
+  `client.stop()` or `training.stop()` (`"Training stopped"`).
 
 ```python
 try:
@@ -915,7 +948,7 @@ except RuntimeError as e:
 
 Some things are not possible yet: explainable AI for regression models, your own data loaders and
 custom circuit components (only CSV files and the catalog, and the built-in components chosen by settings),
-stopping jobs other than training, and keeping models on a server indefinitely. The [Known Issues](known_issues.md) page lists these and other known problems.
+stopping a training replay or a job that is still waiting in the queue, and keeping models on a server indefinitely. The [Known Issues](known_issues.md) page lists these and other known problems.
 
 <br>
 &copy; 2026 Cascade Quantum. All Rights Reserved.
