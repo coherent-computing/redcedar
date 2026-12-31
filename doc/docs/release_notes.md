@@ -13,7 +13,7 @@ This section presents a brief record of relevant changes made to each version th
 
 - **A prediction for every row, from one method** -- The quantum learning framework has a new method, `evaluate()`, beside `train()` and `validate()`. It runs a trained model on any rows and returns the prediction for each one: the class, the probability of every class, or the regression value. Predictions on new rows and the regression scores (mean absolute error and R²) now use it, and the regression loss reads the model's output with the same code. Results are the same as in 2.1.1, on Qiskit and CUDA-Q.
 
-- **Circuit structures on CUDA-Q** -- CUDA-Q now builds the circuit structure you choose (`circuit_structure`): `bipartite`, `funnel` or `qcnn2`, the same circuits as Qiskit. Before, it built `bipartite` whatever was chosen. Any other name now stops the training with an error on both.
+- **Circuit structures on CUDA-Q** -- CUDA-Q now builds the circuit structure you choose (`circuit_structure`): `bipartite`, `funnel` or `qcnn2`, the same circuits as Qiskit. Before, it built `bipartite` whatever was chosen. Any other name now stops the training with an error on both. The web app's Circuit Structure menu no longer has Block; saved settings that use it become Bipartite.
 
 - **The full explainable distribution** -- Explainable AI finds how likely each pattern of the data qubits is, and returned only the 20 most likely for each class qubit. The new setting `distribution_limit` returns as many as you ask for, or all of them: `client.explainable.run(train_id, settings={"distribution_limit": None})`. The default is still 20, and the web app still shows 20. On CUDA-Q and quantum hardware, all of them means the patterns that were measured. See [The Distributions](user_guide.md#the-distributions).
 
@@ -27,7 +27,9 @@ This section presents a brief record of relevant changes made to each version th
 
 - **Stop any running job from the SDK** -- `client.stop(job_id)` stops training, evaluation, inference and explainable AI. Before, the SDK could stop only training, with `client.training.stop()`, which still works. See [Stopping a Job](user_guide.md#stopping-a-job).
 
-- **Which features work together, for a random forest** -- Explainable AI can now also find the pairs of features a random forest uses together, beside the importance of each feature: `client.explainable.run(train_id, order=2)`, or Feature pairs on the web app's Explainable AI page. It is averaged over 50 training rows by default, takes from seconds to several minutes depending on the dataset and the number of trees, and can be stopped. See [Feature Interactions](user_guide.md#feature-interactions).
+- **Which features work together, for a random forest** -- Explainable AI can now also find the pairs of features a random forest uses together, beside the importance of each feature: `client.explainable.run(train_id, order=2)`, or Feature pairs on the web app's Explainable AI page. It is averaged over 50 training rows by default, takes from seconds to several minutes depending on the dataset and the number of trees, and can be stopped. A server needs the Python package `shapiq` for this; it is in `requirements.txt`. See [Feature Interactions](user_guide.md#feature-interactions).
+
+- **Bug fix: stopping a job that is waiting in the queue** -- Asking the server to stop an inference or explainable AI job that was still waiting in the queue stopped the quantum job that was running instead, and the waiting job ran anyway. The server now refuses the request (409) and leaves the running job alone. The web app's Stop buttons are off while a job waits, so they were not affected.
 
 ## Version 2.1 Release Notes
 

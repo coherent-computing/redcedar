@@ -18,7 +18,7 @@ These are fundamental limitations in the current implementation. Some may be rel
 
 #### Server
 
-- **The server runs one job at a time.** Jobs submitted while another job is running are queued and start in order.
+- **The server runs one quantum job at a time.** Jobs submitted while another job is running are queued and start in order. Random forest jobs have their own queue and run beside the quantum job, also one at a time.
 
 - **A training replay or a dataset analysis can't be stopped, nor can a job that is still waiting in the queue.** `client.stop()` ends [any other running job](user_guide.md#stopping-a-job).
 

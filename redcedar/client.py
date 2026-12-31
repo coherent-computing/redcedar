@@ -389,8 +389,8 @@ class RedCedarClient:
             return self.training.stop(job_id)
         path = {"inf": "/inference", "explain": "/applications/explainable"}.get(
             job_id.split("-")[0], "/train")
-        # A job still waiting in the queue has no status yet (404). Asking the server to stop
-        # it would interrupt the quantum job that is running instead.
+        # A job still waiting in the queue has no status yet (404). Asking a server before 2.2
+        # to stop it would interrupt the quantum job that is running instead.
         self._get(f"{path}/{job_id}/status")
         return self._post(f"{path}/{job_id}/stop")
 
