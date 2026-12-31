@@ -375,6 +375,25 @@ class RedCedarClient:
             result["error"] = server.get("error") or f"HTTP {resp.status_code}"
         return result
 
+    def stop(self, job_id):
+        """Ask the server to stop a running job: training, inference, evaluation or
+        explainable AI. Call it from another thread or process, since run() blocks until
+        the job ends; that call then raises RuntimeError. In local mode only training can
+        be stopped this way; interrupt other calls (Ctrl+C).
+
+        Args:
+            job_id: The job's ID (for training, the train_id). The client keeps the ID of
+                the job it submitted last in client._last_job_id.
+        """
+        if self.core:
+            return self.training.stop(job_id)
+        path = {"inf": "/inference", "explain": "/applications/explainable"}.get(
+            job_id.split("-")[0], "/train")
+        # A job still waiting in the queue has no status yet (404). Asking a server before 2.2
+        # to stop it would interrupt the quantum job that is running instead.
+        self._get(f"{path}/{job_id}/status")
+        return self._post(f"{path}/{job_id}/stop")
+
     @property
     def server_version(self):
         """The version of the server this client is connected to (asked once)."""
