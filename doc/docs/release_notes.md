@@ -25,6 +25,8 @@ This section presents a brief record of relevant changes made to each version th
 
 - **Large results arrive faster in the SDK** -- The Python client took about four times as long to read a job's result each time the result doubled in size, so a result of several MB could take half a minute. It now takes less than a second.
 
+- **Which features work together, for a random forest** -- Explainable AI can now also find the pairs of features a random forest uses together, beside the importance of each feature: `client.explainable.run(train_id, order=2)`, or Feature pairs on the web app's Explainable AI page. It is averaged over 50 training rows by default, takes from seconds to several minutes depending on the dataset and the number of trees, and can be stopped in the web app. See [Feature Interactions](user_guide.md#feature-interactions).
+
 ## Version 2.1 Release Notes
 
 ### Release 2.1.1 - 16 December 2026

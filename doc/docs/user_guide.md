@@ -459,7 +459,7 @@ client.inference.delete_model(model["train_id"])
 
 ## Explainable AI
 
-### `client.explainable.run(train_id, settings=None, verbose=False, on_progress=None)`
+### `client.explainable.run(train_id, settings=None, verbose=False, on_progress=None, order=None, interaction_samples=None)`
 
 Shows which input features drive the model's decisions. It uses the highest layer of the model. Each data qubit
 is mapped back to the input feature it encodes, and `importance` measures how much the feature influences the
@@ -485,6 +485,7 @@ columns; one with many small shares is a broad mix.
 | `settings` | dict | `None` | Execution settings (`backend`, `parallelize`) and `distribution_limit` ([below](#the-distributions)) |
 | `verbose` | bool or `"log"` | `False` | Print progress to stdout; `"log"` adds the server's log ([Progress](#progress)) |
 | `on_progress` | callable | `None` | Called with `(percent, message)` on each update |
+| `order`, `interaction_samples` | int | `None` | Random forest only: features that work together ([Feature Interactions](#feature-interactions)) |
 
 ```python
 explanation = client.explainable.run(train_id, verbose=True)
@@ -589,13 +590,35 @@ layers.
   the share of trees that voted for it.
 - `explainable.run(train_id)` returns `feature_importances`, a list of `{feature_name, importance}`, largest
   first. The importances add up to 1: each is the share of the trees' error reduction that comes from that
-  column.
+  column. With `order=2` it also finds the pairs of features that work together ([below](#feature-interactions)).
 - `training.analyze(train_id)` stops with an error: there is no training to replay.
 - `layer=` is ignored, and `inference.models()` shows `"model": "random_forest"` for a forest.
 
 **Running beside quantum jobs.** A forest job doesn't wait for a quantum training to finish: the server runs one
 forest job and one quantum job at a time, side by side. Forest models count toward the same per-user model
 limit as quantum models.
+
+### Feature Interactions
+
+Feature importances rate each column on its own. To see which columns a forest uses together, ask for the pairs:
+
+```python
+result = client.explainable.run(forest["train_id"], order=2)
+
+for pair in result["interactions"][:5]:               # strongest first, at most 20
+    print(" and ".join(pair["features"]), f"{pair['shapley_interaction']:.4f}")
+```
+
+`shapley_interaction` is how much the features together change the prediction, beyond what each does alone: the
+size of their Shapley interaction, averaged over training rows (and over the classes). For classification it is a
+change in the class's probability, for regression a change in the target's units. `order=3` finds groups of
+three; 3 is the most.
+
+This takes longer than the importances: on the WDBC example (569 rows, 30 columns, 300 trees) about half a
+minute. The time grows with the number of trees, the classes and the rows it is averaged over, and a large
+dataset can take many minutes. It uses 50 training rows, picked at random but the same ones each time for a
+model; `interaction_samples` sets another number, up to 400. The result also has `interaction_order` and
+`interaction_samples`, the rows used. New in Red Cedar 2.2; an earlier server returns only the importances.
 
 ## Dataset Analysis
 

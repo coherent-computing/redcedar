@@ -20,7 +20,7 @@ These are fundamental limitations in the current implementation. Some may be rel
 
 - **The server runs one job at a time.** Jobs submitted while another job is running are queued and start in order.
 
-- **Only training can be stopped.** Inference, explainable AI and the training replay run to completion once they start.
+- **Only training, and finding a random forest's [feature interactions](user_guide.md#feature-interactions), can be stopped.** Inference, explainable AI for the quantum model and the training replay run to completion once they start.
 
 - **Each user keeps their 100 most recent models (20 up to release 2.1.1).** When a training takes a signed-in user past that limit, their oldest models are deleted. Models trained with no user (a local server, or the backend key) are not limited, and a restart doesn't delete models. **Workaround**: to keep an older model, copy its folder from `server/training_results/`.
 
