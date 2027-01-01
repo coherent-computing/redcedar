@@ -625,7 +625,8 @@ To end it early, see [Stopping a Job](#stopping-a-job).
 ## Dataset Analysis
 
 Three calls help you understand a dataset before training. All three take a catalog ID or a dataset ID from
-`datasets.upload()`, plus `verbose` and `on_progress`.
+`datasets.upload()`, plus `verbose` and `on_progress`. A fourth, [`analysis.preprocess()`](#clientanalysispreprocesstrain_id-data),
+shows how a trained model prepares rows.
 
 ### `client.analysis.pca(dataset_id)`
 
@@ -667,6 +668,24 @@ print(qre["estimatedQubits"], "+/-", qre["standardDeviation"])
 
 Returns `dataset_name`, `estimatedQubits`, `standardDeviation`, `samples`, `features`, `classes`, `plotData`
 (the highest possible train and test accuracy for each number of data qubits), `warning_message`, and timings.
+
+### `client.analysis.preprocess(train_id, data)`
+
+Your rows as a trained quantum model prepares them, just before they are turned into bits for the circuit. `data` is
+a CSV file path, or the ID of an uploaded file of rows.
+
+```python
+prepared = client.analysis.preprocess(model["train_id"], "new_rows.csv")
+print(prepared["feature_type"])        # transformed_components
+print(prepared["bits_per_feature"])    # [2, 1, 1, 1]
+print(prepared["values"][0])           # the first row: one number from 0 to 1 per feature
+```
+
+Returns `values` (one list per row), `bits_per_feature` (the qubits each feature has), `feature_type` and
+`feature_indices`. With `feature_type` `"original_input_features"` the columns are input columns, and
+`feature_indices` says which ones, counted from 0. With `"transformed_components"` they are combinations of the input
+columns, for example principal components. Features that got no qubits are left out. If the file has the target
+column, the result also has `target`. New in Red Cedar 2.2; not available for a random forest.
 
 ## Settings
 
