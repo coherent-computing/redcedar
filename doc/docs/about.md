@@ -35,7 +35,7 @@ The redcedar SDK is open source. See the LICENSE file in the repository for deta
 ## Version
 
 This documentation is for SDK version **{{ sdk_version }}**, which goes with Red Cedar server **{{ server_version }}**
-(December 2026). `client.status()` or `redcedar status` shows the versions you are using.
+(January 2027). `client.status()` or `redcedar status` shows the versions you are using.
 
 See [Release Notes](./release_notes.md) for version history.
 

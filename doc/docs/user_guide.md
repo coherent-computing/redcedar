@@ -57,7 +57,7 @@ key to `connect()`, or set it once as `REDCEDAR_API_KEY`:
 import redcedar
 
 client = redcedar.connect(api_key="<the BACKEND_API_KEY value from run_server.sh>")
-print(client.status())   # {'ok': True, 'server_version': '2.1.1', 'sdk_version': '2.1.1'}
+print(client.status())   # {'ok': True, 'server_version': '2.2', 'sdk_version': '2.2.0'}
 ```
 
 Without the key, `status()` and `datasets.list()` still work, but training, analysis, inference and explainable
@@ -65,7 +65,7 @@ AI are refused (`422`, no key; `403`, a wrong key). This key belongs to the serv
 your personal API key instead (next section).
 
 `status()` also tells you which versions you are using: the server's version (`client.server_version` gives it
-on its own) and the SDK's. The SDK's version follows the server's (SDK 2.1.x goes with server 2.1.x).
+on its own) and the SDK's. The SDK's version follows the server's (SDK 2.2.x goes with server 2.2.x).
 
 In `REDCEDAR_URL`, use `127.0.0.1` rather than `localhost` for a server on your own machine. On Windows,
 `localhost` is tried first as IPv6 (`::1`), which the server doesn't listen on, and every request then waits

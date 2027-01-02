@@ -5,7 +5,7 @@ This section presents a brief record of relevant changes made to each version th
 
 ## Version 2.2 Release Notes
 
-### Release 2.2 - in development
+### Release 2.2 - 2 January 2027
 
 - **Your own datasets in the web app** -- The web app's Datasets menu now has two pages: Example Datasets, the ready-made ones, and My Datasets, your own. A dataset of your own is one labeled file, plus any number of files of rows to classify, each with a file of their answers (the actual classes or values) when you have one. Add a dataset with its labeled file, and add rows to classify and answers later. The dataset in use is shown at the top of both pages, with a choice of how training uses its rows: keep 20% aside to test the model, as before (Evaluate tests the model on them), or train on all rows, for a model you will use on new rows (`test_size=0` in the SDK). The Classification and Regression pages list the files of the model's own dataset first. Your datasets stay the same when another server is active. Files uploaded earlier, or with the Python client, are under Other Files on My Datasets.
 
@@ -30,6 +30,8 @@ This section presents a brief record of relevant changes made to each version th
 - **Stop any running job from the SDK** -- `client.stop(job_id)` stops training, evaluation, inference and explainable AI. Before, the SDK could stop only training, with `client.training.stop()`, which still works. See [Stopping a Job](user_guide.md#stopping-a-job).
 
 - **Which features work together, for a random forest** -- Explainable AI can now also find the pairs of features a random forest uses together, beside the importance of each feature: `client.explainable.run(train_id, order=2)`, or Feature pairs on the web app's Explainable AI page. It is averaged over 50 training rows by default, takes from seconds to several minutes depending on the dataset and the number of trees, and can be stopped. A server needs the Python package `shapiq` for this; it is in `requirements.txt`. See [Feature Interactions](user_guide.md#feature-interactions).
+
+- **Improved security** -- The web app and the server check access more strictly, to prevent unauthorized access.
 
 - **Bug fix: stopping a job that is waiting in the queue** -- Asking the server to stop an inference or explainable AI job that was still waiting in the queue stopped the quantum job that was running instead, and the waiting job ran anyway. The server now refuses the request (409) and leaves the running job alone. The web app's Stop buttons are off while a job waits, so they were not affected.
 
